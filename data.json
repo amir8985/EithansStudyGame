@@ -1,0 +1,143 @@
+{
+  "title": "Science Quest",
+  "subtitle": "Cambridge Lower Secondary — Forces, Biology & Chemistry",
+  "settings": {
+    "xpPerCorrect": 10,
+    "xpPerLevel": 100,
+    "streakBonus": 5,
+    "streakStartsAt": 3,
+    "difficultyMultiplier": {
+      "easy": 1,
+      "medium": 1.5,
+      "hard": 2
+    }
+  },
+  "rewards": [
+    {
+      "id": "foxy",
+      "name": "Foxy",
+      "emoji": "🦊",
+      "color": "#fb923c",
+      "description": "A clever friend who joined your team!",
+      "unlock": { "type": "level", "value": 1 }
+    },
+    {
+      "id": "tigro",
+      "name": "Tigro",
+      "emoji": "🐯",
+      "color": "#f59e0b",
+      "description": "Brave and bold, just like you!",
+      "unlock": { "type": "level", "value": 2 }
+    },
+    {
+      "id": "roary",
+      "name": "Roary",
+      "emoji": "🦁",
+      "color": "#eab308",
+      "description": "King of the science jungle!",
+      "unlock": { "type": "level", "value": 3 }
+    },
+    {
+      "id": "drake",
+      "name": "Drake",
+      "emoji": "🐉",
+      "color": "#10b981",
+      "description": "A mighty dragon companion!",
+      "unlock": { "type": "level", "value": 5 }
+    },
+    {
+      "id": "sparkle",
+      "name": "Sparkle",
+      "emoji": "🦄",
+      "color": "#ec4899",
+      "description": "Magical and oh so smart!",
+      "unlock": { "type": "level", "value": 7 }
+    },
+    {
+      "id": "champion",
+      "name": "Champion",
+      "emoji": "👑",
+      "color": "#a855f7",
+      "description": "You earned the royal crown!",
+      "unlock": { "type": "level", "value": 10 }
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket Kid",
+      "emoji": "🚀",
+      "color": "#3b82f6",
+      "description": "5 right in a row! To the moon!",
+      "unlock": { "type": "streak", "value": 5 }
+    },
+    {
+      "id": "starbrain",
+      "name": "Star Brain",
+      "emoji": "🌟",
+      "color": "#facc15",
+      "description": "10 in a row?! You're brilliant!",
+      "unlock": { "type": "streak", "value": 10 }
+    },
+    {
+      "id": "master",
+      "name": "Quiz Master",
+      "emoji": "🏆",
+      "color": "#f97316",
+      "description": "You answered 25 questions correctly!",
+      "unlock": { "type": "correctTotal", "value": 25 }
+    }
+  ],
+  "questions": [
+    { "id": 1,  "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "easy",   "text": "What causes the rise and fall of sea levels known as tides?", "options": ["Wind", "Moon's gravity", "Ocean currents", "Earth's core"], "correct": 1, "explanation": "The Moon's gravitational force of attraction pulls ocean water toward it." },
+    { "id": 2,  "type": "true_false",      "topic": "Forces & Energy", "difficulty": "medium", "text": "Earth tides cause the solid ground to rise and fall by a few centimeters.", "correct": true,  "explanation": "Earth tides are a small, regular rise and fall of the solid Earth." },
+    { "id": 3,  "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "easy",   "text": "What happens when coastal locations pass through tidal bulges?", "options": ["Low tide", "High tide", "No tide", "Tsunami"], "correct": 1, "explanation": "Coastal locations pass through bulges, experiencing high tides." },
+    { "id": 4,  "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "medium", "text": "What is 'tidal range'?", "options": ["The speed of waves", "Difference in height between high and low tide", "The depth of the ocean", "The number of tides per day"], "correct": 1, "explanation": "Tidal range is the difference in height between high tide and low tide." },
+    { "id": 5,  "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "medium", "text": "When do 'Spring tides' occur?", "options": ["During a quarter moon", "During new/full moon", "Only in summer", "When it is cloudy"], "correct": 1, "explanation": "Spring tides occur during new/full moon when the Sun, Earth, and Moon are aligned." },
+    { "id": 6,  "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "medium", "text": "Are tsunamis considered tides?", "options": ["Yes", "No, they are caused by earthquakes", "Only in deep water", "Yes, they are just large tides"], "correct": 1, "explanation": "Tsunamis are NOT tides — they are sometimes called 'tidal waves' incorrectly." },
+    { "id": 7,  "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "easy",   "text": "What unit is energy measured in?", "options": ["Newtons", "Joules", "Watts", "Celsius"], "correct": 1, "explanation": "Energy is measured in joules (J)." },
+    { "id": 8,  "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "easy",   "text": "Which energy store is associated with a moving football?", "options": ["Chemical", "Elastic", "Kinetic", "Thermal"], "correct": 2, "explanation": "Kinetic energy is the energy an object has because of its motion." },
+    { "id": 9,  "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "hard",   "text": "What energy change happens when you burn fuel in a car?", "options": ["Chemical to Kinetic + Thermal + Sound", "Kinetic to Chemical", "Thermal to Chemical", "Electrical to Light"], "correct": 0, "explanation": "Chemical energy in fuel changes to Kinetic, Thermal, and Sound." },
+    { "id": 10, "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "medium", "text": "What is 'dissipated' energy?", "options": ["Stored energy", "Energy captured and reused", "Energy spread out into surroundings", "Energy created"], "correct": 2, "explanation": "Dissipated energy has spread out into the surroundings as thermal energy." },
+    { "id": 11, "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "easy",   "text": "How can we reduce wasted energy in a machine?", "options": ["By adding friction", "By using lubrication", "By removing insulation", "By increasing mass"], "correct": 1, "explanation": "Lubrication reduces friction, so less energy is wasted." },
+    { "id": 12, "type": "true_false",      "topic": "Forces & Energy", "difficulty": "easy",   "text": "Energy can be created or destroyed.", "correct": false, "explanation": "Energy is never created or destroyed — it is conserved." },
+    { "id": 13, "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "easy",   "text": "What is GPE?", "options": ["Gravitational Potential Energy", "General Power Engine", "Great Potential Energy", "Gravity Particle Energy"], "correct": 0, "explanation": "Gravitational potential energy is stored by an object because of its height." },
+    { "id": 14, "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "easy",   "text": "Which object produces its own light?", "options": ["The Moon", "A mirror", "The Sun", "A book"], "correct": 2, "explanation": "The Sun is a luminous object — it produces its own light." },
+    { "id": 15, "type": "multiple_choice", "topic": "Forces & Energy", "difficulty": "hard",   "text": "What is the formula for efficiency?", "options": ["(Useful output / Total input) × 100", "(Total input / Useful output) × 100", "Input − Output", "Output + Input"], "correct": 0, "explanation": "Efficiency (%) = (Useful output energy ÷ Total input energy) × 100." },
+
+    { "id": 16, "type": "multiple_choice", "topic": "Biology", "difficulty": "easy",   "text": "What does MRS GREN stand for?", "options": ["Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition", "Mass, Rotation, Speed, Gravity, Range, Energy, Net", "Materials, Reactivity, Size, Growth, Reaction, Energy, Nutrition"], "correct": 0, "explanation": "These are the 7 life processes." },
+    { "id": 17, "type": "true_false",      "topic": "Biology", "difficulty": "medium", "text": "Respiration is the same as breathing.", "correct": false, "explanation": "Respiration is a chemical reaction in cells — breathing is moving air in/out of lungs." },
+    { "id": 18, "type": "multiple_choice", "topic": "Biology", "difficulty": "medium", "text": "What is excretion?", "options": ["Getting rid of undigested food", "Removal of waste products made inside cells", "Breathing out", "Sweating"], "correct": 1, "explanation": "Excretion removes waste made INSIDE cells, unlike egestion." },
+    { "id": 19, "type": "multiple_choice", "topic": "Biology", "difficulty": "medium", "text": "Why are viruses not considered living?", "options": ["They are too small", "They cannot replicate independently", "They don't have DNA", "They don't have a coat"], "correct": 1, "explanation": "Viruses must invade a host cell to replicate." },
+    { "id": 20, "type": "multiple_choice", "topic": "Biology", "difficulty": "easy",   "text": "What is a virus coat made of?", "options": ["Cellulose", "Protein", "Metal", "Rubber"], "correct": 1, "explanation": "Viruses have a protein coat (capsid)." },
+    { "id": 21, "type": "multiple_choice", "topic": "Biology", "difficulty": "medium", "text": "What microscope is needed to see viruses?", "options": ["Light microscope", "Electron microscope", "Magnifying glass", "Binoculars"], "correct": 1, "explanation": "Electron microscopes are needed due to their tiny size." },
+    { "id": 22, "type": "multiple_choice", "topic": "Biology", "difficulty": "hard",   "text": "What is the biological definition of a species?", "options": ["Animals that look alike", "Animals that can interbreed and produce fertile offspring", "Animals that live in the same forest", "Animals with the same name"], "correct": 1, "explanation": "The key test is interbreeding to produce fertile offspring." },
+    { "id": 23, "type": "multiple_choice", "topic": "Biology", "difficulty": "medium", "text": "What is a hybrid, like a mule?", "options": ["A fertile offspring", "The result of two species mating, often infertile", "A new species", "A clone"], "correct": 1, "explanation": "Hybrids like mules are often infertile." },
+    { "id": 24, "type": "multiple_choice", "topic": "Biology", "difficulty": "medium", "text": "What is continuous variation?", "options": ["Characteristics with a range of values", "Characteristics with distinct groups", "Genetic clones", "Same as mutation"], "correct": 0, "explanation": "Continuous variation forms a range, like height." },
+    { "id": 25, "type": "multiple_choice", "topic": "Biology", "difficulty": "medium", "text": "Example of discontinuous variation?", "options": ["Height", "Weight", "Blood group", "Running speed"], "correct": 2, "explanation": "Blood group falls into distinct categories." },
+    { "id": 26, "type": "multiple_choice", "topic": "Biology", "difficulty": "hard",   "text": "What does 'dichotomous' mean?", "options": ["Complex", "Divided into two parts", "Old", "Scientific"], "correct": 1, "explanation": "From Greek 'dikha' (in two) + 'temnein' (to cut)." },
+    { "id": 27, "type": "true_false",      "topic": "Biology", "difficulty": "easy",   "text": "A dichotomous key uses paired statements to identify organisms.", "correct": true, "explanation": "It works by working through paired questions." },
+    { "id": 28, "type": "multiple_choice", "topic": "Biology", "difficulty": "medium", "text": "What should you use to write a key?", "options": ["Subjective feelings", "Observable physical characteristics", "Behaviors", "Color alone"], "correct": 1, "explanation": "Use observable physical characteristics." },
+    { "id": 29, "type": "true_false",      "topic": "Biology", "difficulty": "medium", "text": "Viruses contain genetic material (DNA or RNA).", "correct": true, "explanation": "Viruses consist of genetic material surrounded by a protein coat." },
+    { "id": 30, "type": "multiple_choice", "topic": "Biology", "difficulty": "easy",   "text": "What is sensitivity in life processes?", "options": ["Moving fast", "Growing tall", "Detecting and responding to stimuli", "Eating food"], "correct": 2, "explanation": "Sensitivity is the ability to detect and respond to stimuli." },
+
+    { "id": 31, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "medium", "text": "What property describes a material that can be drawn into wires?", "options": ["Brittle", "Malleable", "Ductile", "Sonorous"], "correct": 2, "explanation": "Ductile means able to be drawn into thin wires." },
+    { "id": 32, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "easy",   "text": "What happens when you hit a brittle material?", "options": ["It bends", "It flattens", "It shatters", "It rings"], "correct": 2, "explanation": "Brittle materials shatter rather than bending." },
+    { "id": 33, "type": "true_false",      "topic": "Chemistry", "difficulty": "easy",   "text": "Most non-metals are good conductors.", "correct": false, "explanation": "Non-metals are generally insulators." },
+    { "id": 34, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "medium", "text": "What is a sonorous material?", "options": ["Produces a ringing sound when struck", "Is very soft", "Is transparent", "Conducts electricity"], "correct": 0, "explanation": "Metals are sonorous — they ring when struck." },
+    { "id": 35, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "medium", "text": "Which metals are magnetic?", "options": ["Gold and Silver", "Iron, Nickel, Cobalt", "Copper and Lead", "Mercury and Aluminum"], "correct": 1, "explanation": "Only a few metals like iron, nickel, and cobalt are magnetic." },
+    { "id": 36, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "easy",   "text": "Where are metals found on the periodic table?", "options": ["Top right", "Left and center", "Bottom only", "Nowhere"], "correct": 1, "explanation": "Metals are on the left and center." },
+    { "id": 37, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "hard",   "text": "Which material is an exception and conducts electricity despite being a non-metal?", "options": ["Sulfur", "Graphite", "Oxygen", "Diamond"], "correct": 1, "explanation": "Graphite conducts electricity." },
+    { "id": 38, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "easy",   "text": "Which metal is liquid at room temperature?", "options": ["Iron", "Gold", "Mercury", "Copper"], "correct": 2, "explanation": "Mercury is a metal that is liquid at room temperature." },
+    { "id": 39, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "medium", "text": "What is malleability?", "options": ["Ability to be hammered into shape", "Ability to melt", "Ability to reflect light", "Ability to conduct electricity"], "correct": 0, "explanation": "Metals are malleable." },
+    { "id": 40, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "easy",   "text": "What test would you use to check conductivity?", "options": ["Hammer", "Magnet", "Electrical circuit", "Look at color"], "correct": 2, "explanation": "Connect to a circuit — bulb lights if it's a conductor." },
+    { "id": 41, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "easy",   "text": "Which is an example of an insulator?", "options": ["Copper wire", "Iron rod", "Most non-metals", "Gold ring"], "correct": 2, "explanation": "Most non-metals are insulators." },
+    { "id": 42, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "easy",   "text": "How do you distinguish metals by appearance?", "options": ["Metals are usually shiny", "Metals are usually dull", "Metals are usually gas", "Metals are transparent"], "correct": 0, "explanation": "Shiny (lustrous) surfaces are typical for metals." },
+    { "id": 43, "type": "true_false",      "topic": "Chemistry", "difficulty": "medium", "text": "Graphite is brittle but conducts electricity.", "correct": true, "explanation": "Graphite is a non-metal form of carbon that conducts electricity." },
+    { "id": 44, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "hard",   "text": "What are metalloids?", "options": ["Pure metals", "Materials with properties of both metals and non-metals", "Liquids only", "Gases"], "correct": 1, "explanation": "Silicon and germanium are metalloids." },
+    { "id": 45, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "medium", "text": "What property of Copper makes it good for wiring?", "options": ["It is brittle", "It is an insulator", "It is ductile and a good conductor", "It is magnetic"], "correct": 2, "explanation": "Copper is used for wiring because it is ductile and an excellent conductor." },
+    { "id": 46, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "easy",   "text": "What is the result if a metal is struck by a hammer?", "options": ["It shatters", "It bends or flattens", "It turns to gas", "It burns"], "correct": 1, "explanation": "Metals are malleable." },
+    { "id": 47, "type": "true_false",      "topic": "Chemistry", "difficulty": "medium", "text": "Metals have generally low melting points.", "correct": false, "explanation": "Metals generally have high melting points." },
+    { "id": 48, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "easy",   "text": "What is the main difference between Metals and Non-metals in appearance?", "options": ["Metals are dull", "Metals are shiny", "Non-metals are always shiny", "No difference"], "correct": 1, "explanation": "Metals are shiny (lustrous)." },
+    { "id": 49, "type": "multiple_choice", "topic": "Chemistry", "difficulty": "easy",   "text": "Which element is used to test for magnetism?", "options": ["Gold", "Iron", "Oxygen", "Sulfur"], "correct": 1, "explanation": "Iron is commonly used to test for magnetism." },
+    { "id": 50, "type": "true_false",      "topic": "Chemistry", "difficulty": "medium", "text": "Non-metals are generally sonorous.", "correct": false, "explanation": "Non-metals are not sonorous — metals are." }
+  ]
+}

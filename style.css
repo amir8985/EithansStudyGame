@@ -1,0 +1,305 @@
+/* ===========================
+   Quiz Quest — Custom Styles
+   Layered on top of Tailwind
+   =========================== */
+
+:root {
+  --c-correct: #22c55e;
+  --c-correct-bg: #dcfce7;
+  --c-wrong: #ef4444;
+  --c-wrong-bg: #fee2e2;
+  --tap-min: 56px;
+}
+
+html,
+body {
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  /* Subtle dotted texture for that playful feel */
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, #f3e8ff, #fce7f3, #e0f2fe);
+  background-size: 24px 24px, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* ----- Screens ----- */
+.screen {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- Answer choice buttons ----- */
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 1rem 1.1rem;
+  border-radius: 1.25rem;
+  background: #ffffff;
+  font-family: 'Fredoka', system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e293b;
+  text-align: left;
+  box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.08);
+  border: 2px solid transparent;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.choice-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.08);
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: #d8b4fe;
+}
+
+.choice-btn:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.choice-btn .choice-letter {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 2.25rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #c084fc, #a855f7);
+  color: white;
+  font-weight: 800;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+}
+
+.choice-btn.is-correct {
+  background: var(--c-correct-bg);
+  border-color: var(--c-correct);
+  animation: correctPulse 0.6s ease-out;
+}
+
+.choice-btn.is-correct .choice-letter {
+  background: var(--c-correct);
+}
+
+.choice-btn.is-wrong {
+  background: var(--c-wrong-bg);
+  border-color: var(--c-wrong);
+  animation: shake 0.4s ease-in-out;
+}
+
+.choice-btn.is-wrong .choice-letter {
+  background: var(--c-wrong);
+}
+
+.choice-btn.is-dim {
+  opacity: 0.45;
+}
+
+@keyframes correctPulse {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  50%      { transform: translateX(6px); }
+  75%      { transform: translateX(-4px); }
+}
+
+/* ----- True/False buttons (bigger, side by side) ----- */
+.tf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.tf-btn {
+  min-height: 110px;
+  border-radius: 1.5rem;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: white;
+  box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.12);
+  border: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s;
+  cursor: pointer;
+}
+
+.tf-btn[data-value="true"] {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+}
+.tf-btn[data-value="false"] {
+  background: linear-gradient(135deg, #fb7185, #ef4444);
+}
+
+.tf-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.12);
+}
+
+.tf-btn:disabled {
+  cursor: default;
+}
+
+.tf-btn.is-correct {
+  outline: 4px solid #15803d;
+  outline-offset: 2px;
+  animation: correctPulse 0.6s ease-out;
+}
+
+.tf-btn.is-wrong {
+  outline: 4px solid #b91c1c;
+  outline-offset: 2px;
+  animation: shake 0.4s ease-in-out;
+}
+
+.tf-btn.is-dim {
+  filter: grayscale(0.5);
+  opacity: 0.55;
+}
+
+/* ----- Feedback panels ----- */
+.feedback-correct {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  border: 2px solid #22c55e;
+}
+.feedback-wrong {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  border: 2px solid #ef4444;
+}
+
+/* ----- Reward cards ----- */
+.reward-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem;
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.reward-card:hover {
+  transform: translateY(-2px);
+}
+
+.reward-card .reward-emoji {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.reward-card.is-locked .reward-emoji {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.reward-card.is-locked::after {
+  content: "🔒";
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.reward-card.is-new {
+  animation: rewardPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 0 4px #facc15, 0 8px 0 0 rgba(0, 0, 0, 0.08);
+}
+
+@keyframes rewardPop {
+  0%   { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+  60%  { transform: scale(1.15) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* ----- Confetti pieces ----- */
+.confetti-piece {
+  position: absolute;
+  top: -40px;
+  font-size: 1.5rem;
+  animation: confettiFall linear forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0), 110vh, 0) rotate(720deg);
+    opacity: 0.8;
+  }
+}
+
+/* ----- Question card ----- */
+.question-card {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.06);
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.question-card .q-text {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1e293b;
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ----- XP gain badge ----- */
+.xp-pop {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #f59e0b;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
+  animation: xpFloat 1s ease-out forwards;
+}
+
+@keyframes xpFloat {
+  0%   { transform: translateY(0) scale(0.7); opacity: 0; }
+  20%  { transform: translateY(-10px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-80px) scale(1); opacity: 0; }
+}
+
+/* ----- Reduced motion ----- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

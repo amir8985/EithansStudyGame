@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#7c3aed" />
+  <meta name="description" content="A fun, colorful quiz game for curious kids!" />
+  <title>Quiz Quest</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Baloo 2"', 'system-ui', 'sans-serif'],
+            body: ['Fredoka', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50:  '#faf5ff',
+              100: '#f3e8ff',
+              200: '#e9d5ff',
+              300: '#d8b4fe',
+              400: '#c084fc',
+              500: '#a855f7',
+              600: '#9333ea',
+              700: '#7c3aed',
+            },
+            sun: '#facc15',
+            sky: '#38bdf8',
+            grass: '#22c55e',
+            candy: '#ec4899',
+          },
+          boxShadow: {
+            'pop': '0 6px 0 0 rgba(0,0,0,0.15)',
+            'popup': '0 10px 30px -5px rgba(124,58,237,0.45)',
+          },
+          keyframes: {
+            wiggle: {
+              '0%,100%': { transform: 'rotate(-2deg)' },
+              '50%': { transform: 'rotate(2deg)' },
+            },
+            popIn: {
+              '0%': { transform: 'scale(0.6)', opacity: '0' },
+              '70%': { transform: 'scale(1.08)', opacity: '1' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(40px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            float: {
+              '0%,100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+          },
+          animation: {
+            wiggle: 'wiggle 0.4s ease-in-out',
+            popIn: 'popIn 0.4s cubic-bezier(0.34,1.56,0.64,1)',
+            slideUp: 'slideUp 0.4s ease-out',
+            float: 'float 3s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-body min-h-screen bg-gradient-to-b from-brand-100 via-pink-100 to-sky-100 text-slate-800 antialiased select-none">
+  <!-- Decorative floating shapes -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-10 -left-10 w-40 h-40 rounded-full bg-yellow-200/60 blur-2xl"></div>
+    <div class="absolute top-1/3 -right-12 w-48 h-48 rounded-full bg-pink-200/60 blur-2xl"></div>
+    <div class="absolute bottom-0 left-1/4 w-56 h-56 rounded-full bg-sky-200/60 blur-2xl"></div>
+  </div>
+
+  <!-- Confetti layer -->
+  <div id="confetti" class="pointer-events-none fixed inset-0 z-50" aria-hidden="true"></div>
+
+  <main
+    id="app"
+    class="relative z-10 mx-auto flex min-h-screen w-full max-w-xl flex-col px-4 py-6 sm:py-10"
+  >
+    <!-- Loading Screen -->
+    <section id="screen-loading" class="screen flex flex-1 flex-col items-center justify-center text-center">
+      <div class="text-7xl animate-float">🎈</div>
+      <h1 class="mt-6 font-display text-3xl text-brand-700">Loading the fun…</h1>
+      <p class="mt-2 text-slate-500">Hold tight, your quiz is on its way!</p>
+    </section>
+
+    <!-- Error Screen -->
+    <section id="screen-error" class="screen hidden flex-1 flex-col items-center justify-center text-center">
+      <div class="text-7xl">😟</div>
+      <h1 class="mt-6 font-display text-3xl text-rose-600">Oops! Something went wrong.</h1>
+      <p id="error-message" class="mt-2 max-w-xs text-slate-600">
+        We couldn't load the questions. Don't worry — let's try again!
+      </p>
+      <button
+        id="btn-retry"
+        class="mt-8 rounded-3xl bg-rose-500 px-8 py-4 text-lg font-bold text-white shadow-pop active:translate-y-0.5 active:shadow-none transition"
+      >
+        🔄 Try Again
+      </button>
+    </section>
+
+    <!-- Home Screen -->
+    <section id="screen-home" class="screen hidden flex-1 flex-col">
+      <header class="flex items-center justify-between gap-2 pt-2">
+        <div class="flex items-center gap-2">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white shadow-pop text-2xl">🎮</span>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-brand-500 font-bold">Quiz</p>
+            <p class="font-display text-lg leading-none text-brand-700">Quest</p>
+          </div>
+        </div>
+        <button
+          id="btn-rewards"
+          class="flex items-center gap-2 rounded-2xl bg-white px-3 py-2 text-sm font-bold text-brand-700 shadow-pop active:translate-y-0.5 active:shadow-none transition"
+          aria-label="Open rewards collection"
+        >
+          🏆 <span>Rewards</span>
+        </button>
+      </header>
+
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-white/80 backdrop-blur p-3 shadow-pop">
+          <p class="text-xs uppercase font-bold text-slate-400">Level</p>
+          <p class="font-display text-2xl text-brand-700"><span id="home-level">1</span></p>
+        </div>
+        <div class="rounded-2xl bg-white/80 backdrop-blur p-3 shadow-pop">
+          <p class="text-xs uppercase font-bold text-slate-400">XP</p>
+          <p class="font-display text-2xl text-amber-500"><span id="home-xp">0</span> ⚡</p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex-1 flex flex-col items-center justify-center text-center">
+        <div class="text-7xl animate-float">🚀</div>
+        <h1 id="home-title" class="mt-4 font-display text-4xl text-brand-700 leading-tight">
+          Quiz Quest
+        </h1>
+        <p id="home-subtitle" class="mt-2 text-slate-600 px-4">
+          How much do you know? Let's find out!
+        </p>
+
+        <button
+          id="btn-start"
+          class="mt-10 w-full max-w-xs rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 py-5 font-display text-2xl text-white shadow-pop active:translate-y-1 active:shadow-none transition hover:scale-[1.02]"
+        >
+          ▶ Start Playing!
+        </button>
+
+        <button
+          id="btn-reset"
+          class="mt-4 text-sm text-slate-400 underline-offset-2 hover:underline"
+        >
+          Start over from scratch
+        </button>
+      </div>
+
+      <footer class="pt-4 text-center text-xs text-slate-400">
+        Made with 💜 for curious kids
+      </footer>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="screen-quiz" class="screen hidden flex-1 flex-col">
+      <header class="flex items-center justify-between gap-3">
+        <button
+          id="btn-quit"
+          class="grid h-10 w-10 place-items-center rounded-2xl bg-white shadow-pop active:translate-y-0.5 active:shadow-none transition"
+          aria-label="Back home"
+        >
+          ←
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="rounded-2xl bg-white px-3 py-1.5 text-sm font-bold text-brand-700 shadow-pop">
+            ⭐ Lvl <span id="quiz-level">1</span>
+          </span>
+          <span class="rounded-2xl bg-white px-3 py-1.5 text-sm font-bold text-amber-500 shadow-pop">
+            ⚡ <span id="quiz-xp">0</span>
+          </span>
+          <span
+            id="quiz-streak"
+            class="hidden items-center gap-1 rounded-2xl bg-orange-100 px-3 py-1.5 text-sm font-bold text-orange-600 shadow-pop"
+          >
+            🔥 <span id="quiz-streak-value">0</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Progress -->
+      <div class="mt-4">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+          <span>Question <span id="quiz-current">1</span> of <span id="quiz-total">10</span></span>
+          <span id="quiz-difficulty" class="rounded-full bg-white px-2 py-0.5 capitalize"></span>
+        </div>
+        <div class="mt-1 h-3 w-full overflow-hidden rounded-full bg-white shadow-inner">
+          <div
+            id="quiz-progress"
+            class="h-full bg-gradient-to-r from-brand-500 to-pink-500 transition-all duration-500 ease-out"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Question -->
+      <div id="question-container" class="mt-6 flex-1 flex flex-col"></div>
+
+      <!-- Feedback -->
+      <div
+        id="feedback"
+        class="mt-4 hidden rounded-3xl p-4 shadow-popup animate-slideUp"
+        role="status"
+        aria-live="polite"
+      >
+        <div class="flex items-start gap-3">
+          <div id="feedback-icon" class="text-3xl"></div>
+          <div class="flex-1">
+            <p id="feedback-title" class="font-display text-xl"></p>
+            <p id="feedback-text" class="mt-1 text-sm text-slate-700"></p>
+          </div>
+        </div>
+        <button
+          id="btn-next"
+          class="mt-4 w-full rounded-2xl bg-brand-600 py-3 font-display text-lg text-white shadow-pop active:translate-y-0.5 active:shadow-none transition"
+        >
+          Next →
+        </button>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="screen-result" class="screen hidden flex-1 flex-col items-center justify-center text-center">
+      <div id="result-emoji" class="text-7xl animate-popIn">🎉</div>
+      <h1 id="result-title" class="mt-4 font-display text-4xl text-brand-700">Great job!</h1>
+      <p id="result-subtitle" class="mt-2 text-slate-600 px-4">You finished the quiz!</p>
+
+      <div class="mt-6 grid w-full max-w-sm grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-white p-3 shadow-pop">
+          <p class="text-xs font-bold uppercase text-slate-400">Correct</p>
+          <p class="font-display text-2xl text-grass"><span id="result-correct">0</span></p>
+        </div>
+        <div class="rounded-2xl bg-white p-3 shadow-pop">
+          <p class="text-xs font-bold uppercase text-slate-400">XP</p>
+          <p class="font-display text-2xl text-amber-500">+<span id="result-xp">0</span></p>
+        </div>
+        <div class="rounded-2xl bg-white p-3 shadow-pop">
+          <p class="text-xs font-bold uppercase text-slate-400">Streak</p>
+          <p class="font-display text-2xl text-orange-500">🔥<span id="result-streak">0</span></p>
+        </div>
+      </div>
+
+      <div id="result-rewards" class="mt-6 hidden w-full max-w-sm rounded-3xl bg-white p-4 shadow-popup">
+        <p class="text-xs font-bold uppercase text-slate-400">New unlock!</p>
+        <div id="result-rewards-list" class="mt-2 flex flex-wrap items-center justify-center gap-3"></div>
+      </div>
+
+      <div class="mt-8 flex w-full max-w-sm flex-col gap-3">
+        <button
+          id="btn-replay-wrong"
+          class="hidden rounded-3xl bg-white py-4 font-display text-lg text-brand-700 shadow-pop active:translate-y-0.5 active:shadow-none transition"
+        >
+          🔁 Retry Missed Questions
+        </button>
+        <button
+          id="btn-play-again"
+          class="rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 py-4 font-display text-xl text-white shadow-pop active:translate-y-0.5 active:shadow-none transition"
+        >
+          ▶ Play Again
+        </button>
+        <button
+          id="btn-home"
+          class="rounded-3xl bg-white py-3 font-display text-lg text-brand-700 shadow-pop active:translate-y-0.5 active:shadow-none transition"
+        >
+          🏠 Home
+        </button>
+      </div>
+    </section>
+
+    <!-- Rewards Screen -->
+    <section id="screen-rewards" class="screen hidden flex-1 flex-col">
+      <header class="flex items-center gap-3">
+        <button
+          id="btn-rewards-back"
+          class="grid h-10 w-10 place-items-center rounded-2xl bg-white shadow-pop active:translate-y-0.5 active:shadow-none transition"
+          aria-label="Back home"
+        >
+          ←
+        </button>
+        <div>
+          <h1 class="font-display text-2xl text-brand-700">My Collection</h1>
+          <p class="text-sm text-slate-500">
+            <span id="rewards-unlocked-count">0</span> of <span id="rewards-total-count">0</span> unlocked
+          </p>
+        </div>
+      </header>
+
+      <div id="rewards-grid" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
