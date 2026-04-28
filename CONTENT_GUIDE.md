@@ -32,6 +32,7 @@ If you omit `settings` or `rewards`, the engine falls back to sensible defaults.
   "xpPerLevel": 100,
   "streakBonus": 5,
   "streakStartsAt": 3,
+  "questionsPerRound": 10,
   "difficultyMultiplier": {
     "easy": 1,
     "medium": 1.5,
@@ -46,6 +47,7 @@ If you omit `settings` or `rewards`, the engine falls back to sensible defaults.
 | `xpPerLevel` | `100` | XP needed to advance one level |
 | `streakBonus` | `5` | Extra XP added once the streak threshold is reached |
 | `streakStartsAt` | `3` | Streak length at which the bonus kicks in (and the 🔥 chip appears) |
+| `questionsPerRound` | `10` | How many questions to ask per round (questions are shuffled then capped at this number) |
 | `difficultyMultiplier.easy/medium/hard` | `1 / 1.5 / 2` | Per-difficulty XP multiplier |
 
 **Worked example.** A `medium` question worth 10 base XP, answered correctly while on a 4-streak:
@@ -196,7 +198,12 @@ QuestionTypes.register('fill_blank', {
     });
 
     input.focus();
-  }
+  },
+
+  // Shown in the end-of-round "Review Missed Questions" panel.
+  formatCorrect(question) {
+    return String(question.correct);
+  },
 });
 ```
 
@@ -224,6 +231,10 @@ That's it. The new type works everywhere the old ones do — gamification, retry
     //      onAnswer({ correct: true|false, choiceEl?: HTMLElement });
     //    The optional choiceEl anchors the floating "+10 XP" popup.
     // 3. Disable your own controls so the user can't double-answer.
+  },
+  formatCorrect(question) {
+    // Return a human-readable string for the correct answer.
+    // Used by the end-of-round "Review Missed Questions" panel.
   }
 }
 ```

@@ -127,6 +127,7 @@
         xpPerLevel: s.xpPerLevel ?? 100,
         streakBonus: s.streakBonus ?? 5,
         streakStartsAt: s.streakStartsAt ?? 3,
+        questionsPerRound: s.questionsPerRound ?? 10,
         difficultyMultiplier: s.difficultyMultiplier || { easy: 1, medium: 1.5, hard: 2 },
       };
     }
@@ -319,7 +320,9 @@
    * Registry pattern — register handlers per question "type". Each handler:
    *   render(question, mountEl, onAnswer)
    *     - onAnswer({ correct: bool, choiceEl?: HTMLElement }) is called once.
-   *   lockUI(mountEl) is called after answer to disable interaction.
+   *   formatCorrect(question)
+   *     - returns a human-readable string for the correct answer (used by the
+   *       end-of-round "Review Missed Questions" section).
    */
   const QuestionTypes = (() => {
     const registry = {};
@@ -370,6 +373,9 @@
         card.appendChild(list);
         mount.appendChild(card);
       },
+      formatCorrect(q) {
+        return q.options[q.correct];
+      },
     });
 
     /* ---- true_false ---- */
@@ -414,9 +420,12 @@
         card.appendChild(grid);
         mount.appendChild(card);
       },
+      formatCorrect(q) {
+        return q.correct ? 'True' : 'False';
+      },
     });
 
-    /* ---- 🚧 future hooks: register('drag_drop', { render }) ---- */
+    /* ---- 🚧 future hooks: register('drag_drop', { render, formatCorrect }) ---- */
 
     function escapeHTML(s) {
       return String(s)
@@ -524,6 +533,60 @@
       } else {
         wrap.classList.add('hidden');
       }
+
+      reviewMissed(session);
+    }
+
+    /**
+     * Populate (or hide) the "Review Missed Questions" panel on the result
+     * screen. Shows each missed question with its correct answer + explanation.
+     * The panel is collapsed by default; the toggle handler is bound once in
+     * Game.bindEvents.
+     */
+    function reviewMissed(session) {
+      const panel = document.getElementById('result-review');
+      const list  = document.getElementById('result-review-list');
+      const toggle = document.getElementById('btn-review-toggle');
+
+      const missed = session.questions.filter(q => session.wrongIds.includes(q.id));
+
+      UI.clear(list);
+      list.classList.add('hidden');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+
+      if (missed.length === 0) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      panel.classList.remove('hidden');
+      UI.setText('result-review-count', missed.length);
+
+      missed.forEach(q => list.appendChild(reviewItem(q)));
+    }
+
+    function reviewItem(q) {
+      const item = document.createElement('div');
+      item.className = 'review-item';
+
+      const handler = QuestionTypes.get(q.type);
+      const correctAnswer = handler && typeof handler.formatCorrect === 'function'
+        ? handler.formatCorrect(q)
+        : '—';
+
+      const diffBadge = q.difficulty
+        ? `<span class="review-difficulty">${escapeHTML(q.difficulty)}</span>`
+        : '';
+
+      item.innerHTML = `
+        <p class="review-q">${escapeHTML(q.text)}${diffBadge}</p>
+        <div class="review-answer">
+          <span class="label">✓ Correct:</span>
+          <span>${escapeHTML(correctAnswer)}</span>
+        </div>
+        ${q.explanation ? `<p class="review-explain">💡 ${escapeHTML(q.explanation)}</p>` : ''}
+      `;
+      return item;
     }
 
     function rewardCard(reward, unlocked, isNew = false) {
@@ -626,6 +689,13 @@
       UI.on('btn-play-again',   'click', () => startQuiz('all'));
       UI.on('btn-replay-wrong', 'click', () => startQuiz('wrong'));
       UI.on('btn-next',         'click', () => nextQuestion());
+      UI.on('btn-review-toggle','click', () => {
+        const list   = document.getElementById('result-review-list');
+        const toggle = document.getElementById('btn-review-toggle');
+        const isOpen = !list.classList.contains('hidden');
+        list.classList.toggle('hidden', isOpen);
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+      });
       UI.on('btn-reset',        'click', () => {
         const ok = window.confirm('Start over and erase all rewards & XP?');
         if (!ok) return;
@@ -635,25 +705,10 @@
     }
 
     /**
-     * mode: 'all' | 'wrong'
+     * Fisher–Yates shuffle. Returns a new array; does not mutate the input.
+     * Used at the start of every round so the question order is different
+     * every time the user plays.
      */
-    function startQuiz(mode = 'all') {
-      const all = State.content?.questions || [];
-      let pool = all.slice();
-      if (mode === 'wrong') {
-        const ids = State.session.wrongIds.slice();
-        pool = all.filter(q => ids.includes(q.id));
-        if (pool.length === 0) pool = all.slice();
-      }
-      // Shuffle for variety, then keep up to 10 per run
-      pool = shuffle(pool).slice(0, Math.min(10, pool.length));
-      State.startSession(pool);
-      Renderer.hideFeedback();
-      Renderer.quizHud();
-      UI.show('quiz');
-      renderCurrent();
-    }
-
     function shuffle(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) {
@@ -661,6 +716,37 @@
         [a[i], a[j]] = [a[j], a[i]];
       }
       return a;
+    }
+
+    /**
+     * Build the pool of questions for a new round.
+     *   mode === 'all'   → every question from data.json
+     *   mode === 'wrong' → only the IDs the player missed last session
+     * Then shuffle and cap at settings.questionsPerRound (default 10).
+     */
+    function buildRoundPool(mode) {
+      const all = State.content?.questions || [];
+      let pool = all.slice();
+      if (mode === 'wrong') {
+        const ids = State.session.wrongIds.slice();
+        pool = all.filter(q => ids.includes(q.id));
+        if (pool.length === 0) pool = all.slice();
+      }
+      const shuffled = shuffle(pool);
+      const cap = State.settings().questionsPerRound;
+      return shuffled.slice(0, Math.min(cap, shuffled.length));
+    }
+
+    /**
+     * mode: 'all' | 'wrong'
+     */
+    function startQuiz(mode = 'all') {
+      const pool = buildRoundPool(mode);
+      State.startSession(pool);
+      Renderer.hideFeedback();
+      Renderer.quizHud();
+      UI.show('quiz');
+      renderCurrent();
     }
 
     function renderCurrent() {

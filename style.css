@@ -274,6 +274,63 @@ body {
   100% { transform: scale(1); opacity: 1; }
 }
 
+/* ----- Review missed questions ----- */
+.review-item {
+  padding: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+.review-item:last-child { border-bottom: none; }
+
+.review-item .review-q {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: #1e293b;
+}
+
+.review-item .review-answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  background: #dcfce7;
+  border-radius: 0.85rem;
+  color: #166534;
+  font-size: 0.9rem;
+}
+
+.review-item .review-answer .label {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.review-item .review-explain {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.review-item .review-difficulty {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+
+#btn-review-toggle[aria-expanded="true"] #result-review-chevron {
+  transform: rotate(180deg);
+}
+
 /* ----- XP gain badge ----- */
 .xp-pop {
   position: fixed;

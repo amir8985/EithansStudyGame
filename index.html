@@ -263,6 +263,39 @@
         <div id="result-rewards-list" class="mt-2 flex flex-wrap items-center justify-center gap-3"></div>
       </div>
 
+      <!-- Review Missed Questions (collapsible) -->
+      <div
+        id="result-review"
+        class="mt-6 hidden w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-popup text-left"
+      >
+        <button
+          id="btn-review-toggle"
+          type="button"
+          class="flex w-full items-center justify-between gap-3 p-4 active:bg-slate-50 transition"
+          aria-expanded="false"
+          aria-controls="result-review-list"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📚</span>
+            <div>
+              <p class="font-display text-lg text-brand-700 leading-tight">Review Missed</p>
+              <p class="text-xs text-slate-500">
+                <span id="result-review-count">0</span> to review
+              </p>
+            </div>
+          </div>
+          <span
+            id="result-review-chevron"
+            class="text-xl text-slate-400 transition-transform duration-200"
+            aria-hidden="true"
+          >▾</span>
+        </button>
+        <div
+          id="result-review-list"
+          class="hidden max-h-80 overflow-y-auto border-t border-slate-100"
+        ></div>
+      </div>
+
       <div class="mt-8 flex w-full max-w-sm flex-col gap-3">
         <button
           id="btn-replay-wrong"

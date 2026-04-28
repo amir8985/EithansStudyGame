@@ -11,6 +11,8 @@ A modular, mobile-first educational quiz game for kids. Built with **HTML, Tailw
 - **Generic engine** — zero hardcoded quiz content; everything ships from `data.json`
 - **Multiple question types** — `multiple_choice`, `true_false`, with a registry pattern for adding more
 - **Gamification** — XP, levels, streaks, and unlockable companion characters
+- **Shuffled rounds** — questions are reshuffled at the start of every game, so the order is different each play
+- **Review missed questions** — at the end of each round, an expandable panel lists every question the kid got wrong, with the correct answer and explanation
 - **Persistent progress** — saved automatically in `localStorage` so kids pick up where they left off
 - **Kid-friendly UX** — big tap targets, playful animations, encouraging messages, vibrant colors
 - **Mobile-first & responsive** — works great on phones, tablets, and desktops
@@ -95,7 +97,7 @@ See **[CONTENT_GUIDE.md](./CONTENT_GUIDE.md)** for the complete schema, supporte
 | XP needed per level | 100 | `data.json → settings.xpPerLevel` |
 | Streak bonus | +5 XP after 3 in a row | `data.json → settings.streakBonus` / `streakStartsAt` |
 | Difficulty multiplier | easy ×1, medium ×1.5, hard ×2 | `data.json → settings.difficultyMultiplier` |
-| Quiz length per round | up to 10 random questions | `script.js → Game.startQuiz` |
+| Quiz length per round | up to 10 questions, shuffled every game | `data.json → settings.questionsPerRound` |
 
 Unlockable rewards (companion characters / badges) are also defined in `data.json`. Each has an `unlock` rule based on **level**, **streak**, or **total correct answers**.
 
